@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WebXR Gallery</title>
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; font-family: system-ui, sans-serif; }
+      #overlay {
+        position: fixed; inset: 0; display: flex; flex-direction: column;
+        align-items: center; justify-content: center; gap: 8px;
+        background: rgba(0, 0, 0, 0.55); color: #fff; cursor: pointer; text-align: center;
+      }
+      #overlay h1 { margin: 0; font-size: 2rem; }
+      #overlay p { margin: 0; opacity: 0.85; }
+    </style>
+  </head>
+  <body>
+    <div id="overlay">
+      <h1>WebXR Gallery</h1>
+      <p>Click to explore · WASD to move · mouse to look · Esc to stop</p>
+      <p>Have a VR headset? Press <b>ENTER VR</b> at the bottom.</p>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
