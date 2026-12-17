@@ -4,7 +4,7 @@ A virtual art gallery you can walk around in a VR headset or in your desktop bro
 
 **🔗 Live demo:** https://qaqa7566.github.io/webxr-gallery/
 
-<!-- Add a GIF or screenshot here once you have one, e.g. ![demo](docs/demo.gif) -->
+![Desktop view of the gallery](docs/screenshot.png)
 
 ## Features
 
@@ -36,6 +36,40 @@ Open the `https://localhost:5173/webxr-gallery/` link it prints. Your browser wi
 
 **Testing on a Quest:** connect it to the same Wi-Fi as your computer and open the `Network:` URL that `npm run dev` prints.
 
+## Benchmark
+
+Add `?benchmark` to the URL (for example `https://qaqa7566.github.io/webxr-gallery/?benchmark`). The camera flies one fixed lap around the room for 10 seconds (after a 1 s warm-up), so every run renders the same frames. Results appear on screen, in the browser console (`BENCHMARK_RESULT {...}`), and in `window.__benchmark`. Add `&seconds=20` for a longer run.
+
+**What it measures**
+
+| Metric | Meaning |
+|---|---|
+| Load time | Page start → first frame drawn |
+| Display FPS | Real frames per second (capped by the screen's refresh rate) |
+| Frame cost (median / p95 / p99) | Time to draw one full frame, including waiting for the GPU. Not capped by refresh rate, so it shows headroom |
+| Max FPS (est.) | 1000 ÷ median frame cost |
+| Frames within 72 Hz / 90 Hz budget | Share of frames that finish in ≤ 13.9 ms / ≤ 11.1 ms (what a Quest needs to stay smooth) |
+| Draw calls, triangles, textures | Scene complexity per frame |
+
+**Scene and build size** (same on every device)
+
+| | Value |
+|---|---|
+| Draw calls per frame | 23 |
+| Triangles per frame | 3,416 |
+| Textures | 7 (all drawn in code, 0 image downloads) |
+| JS bundle | 646 kB (164 kB gzipped) |
+
+**Results**
+
+| Device | GPU | Resolution | Load time | Display FPS | Frame cost median / p95 | Max FPS (est.) | ≤ 13.9 ms |
+|---|---|---|---|---|---|---|---|
+| Cloud VM, software rendering (worst case, no GPU) | llvmpipe (CPU) | 1280×720 | 257–626 ms | 14.1 | 65.0 / 77.9 ms | 15 | 0% |
+| MacBook Pro (Apple silicon) | _to measure_ | | | | | | |
+| Meta Quest | _to measure_ | | | | | | |
+
+The software-rendering row is a floor, not a real-world number: it runs with no GPU at all on 2 CPU cores (average of 3 runs). Real hardware numbers go in the rows below it.
+
 ## Project structure
 
 ```
@@ -43,6 +77,7 @@ src/
   main.js      – renderer, camera, VR controllers, teleport, grabbing, desktop controls
   room.js      – floor, walls, lights
   exhibits.js  – artworks and pedestal objects (edit ARTWORKS to make it yours!)
+  benchmark.js – ?benchmark mode: fixed camera path + performance numbers
 ```
 
 ## Roadmap
@@ -53,6 +88,7 @@ src/
 - [ ] Phase 3 – Info panels when pointing at an artwork
 - [ ] Phase 3 – Hand tracking
 - [ ] Phase 4 – Real artworks / 3D models, sound, loading screen
+- [x] Phase 4 – Benchmark mode (`?benchmark`)
 - [ ] Phase 4 – Performance check on Quest (aim for 72+ FPS)
 
 ## What I learned

@@ -4,6 +4,7 @@ import { XRControllerModelFactory } from 'three/addons/webxr/XRControllerModelFa
 import { PointerLockControls } from 'three/addons/controls/PointerLockControls.js';
 import { createRoom, ROOM } from './room.js';
 import { createExhibits } from './exhibits.js';
+import { isBenchmark, createBenchmark } from './benchmark.js';
 
 // ---------- Renderer, scene, camera ----------
 const renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -174,9 +175,13 @@ renderer.xr.addEventListener('sessionend', () => {
   camera.position.set(0, 1.6, 3);
 });
 
+// ---------- Benchmark mode (add ?benchmark to the URL) ----------
+const bench = isBenchmark() ? createBenchmark({ renderer, camera }) : null;
+if (bench) overlay.style.display = 'none';
+
 // ---------- Loop ----------
 const clock = new THREE.Clock();
-renderer.setAnimationLoop(() => {
+renderer.setAnimationLoop((time) => {
   const dt = clock.getDelta();
   if (renderer.xr.isPresenting) {
     updateTeleportAim();
@@ -185,7 +190,9 @@ renderer.setAnimationLoop(() => {
     updateDesktop(dt);
   }
   for (const g of grabbables) if (g.userData.spin && !controllers.some((c) => c.userData.grabbed === g)) g.rotation.y += dt * 0.5;
+  if (bench) bench.beforeRender(time);
   renderer.render(scene, camera);
+  if (bench) bench.afterRender();
 });
 
 window.addEventListener('resize', () => {
