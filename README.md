@@ -65,10 +65,12 @@ Add `?benchmark` to the URL (for example `https://qaqa7566.github.io/webxr-galle
 | Device | GPU | Resolution | Load time | Display FPS | Frame cost median / p95 | Max FPS (est.) | ≤ 13.9 ms |
 |---|---|---|---|---|---|---|---|
 | Cloud VM, software rendering (worst case, no GPU) | llvmpipe (CPU) | 1280×720 | 257–626 ms | 14.1 | 65.0 / 77.9 ms | 15 | 0% |
-| MacBook Pro (Apple silicon) | _to measure_ | | | | | | |
+| MacBook Pro, Chrome-based browser | Apple M5 Pro (Metal) | 2048×1536 | 125–133 ms (1,395 ms first visit) | 35–41* | **3.6 / 4.5 ms** | **278** | **100%** |
 | Meta Quest | _to measure_ | | | | | | |
 
-The software-rendering row is a floor, not a real-world number: it runs with no GPU at all on 2 CPU cores (average of 3 runs). Real hardware numbers go in the rows below it.
+Each row is the average of 3 runs. The software-rendering row is a floor, not a real-world number: it runs with no GPU at all on 2 CPU cores.
+
+\*The Mac run happened in a background browser window, which throttles how often frames are shown, so display FPS there doesn't mean much. Frame cost is the useful number: at 3.6 ms per frame (4.5 ms p95), the scene uses about a third of a Quest's 13.9 ms budget on a laptop GPU.
 
 ## Project structure
 
